@@ -32,7 +32,7 @@ module.exports = function cloudGuard(app) {
     if (auth.length <= 1024 && /^Basic [A-Za-z0-9+/=]+$/i.test(auth)) {
       supplied = Buffer.from(auth.slice(6), 'base64').toString('utf8');
     }
-    if (!crypto.timingSafeEqual(expected, digest(supplied))) {
+    if (!cfg.publicDemo && !crypto.timingSafeEqual(expected, digest(supplied))) {
       res.setHeader('WWW-Authenticate', 'Basic realm="PresensiCerdas Demo", charset="UTF-8"');
       return res.status(401).send('Masukkan kode akses demo.');
     }

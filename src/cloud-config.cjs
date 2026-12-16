@@ -14,8 +14,12 @@ function config(env = process.env) {
       (railwayDomain && url.hostname !== railwayDomain)) {
     throw Error('Domain HTTPS hosting tidak valid.');
   }
+  const publicDemo = env.PC_PUBLIC_DEMO === '1';
+  if (publicDemo && env.PC_DATA_MODE !== 'temporary') {
+    throw Error('Demo publik hanya diizinkan dengan PC_DATA_MODE=temporary.');
+  }
   const password = env.PC_DEMO_ACCESS || '';
-  if (!/^[A-Za-z0-9_-]{24,128}$/.test(password)) {
+  if (!publicDemo && !/^[A-Za-z0-9_-]{24,128}$/.test(password)) {
     throw Error('PC_DEMO_ACCESS wajib berupa kode acak 24–128 karakter (huruf, angka, - atau _).');
   }
   const port = Number(env.PORT || 10000);
@@ -23,6 +27,6 @@ function config(env = process.env) {
   if (env.PC_DATA_MODE !== 'temporary' && env.PC_DATA_MODE !== 'persistent') {
     throw Error('PC_DATA_MODE wajib temporary atau persistent.');
   }
-  return { origin: url.origin, password, port, dataMode: env.PC_DATA_MODE };
+  return { origin: url.origin, password, port, publicDemo, dataMode: env.PC_DATA_MODE };
 }
 module.exports = { config };

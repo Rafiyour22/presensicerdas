@@ -2,12 +2,18 @@
 
 // Public demo configuration: never load credentials from source files.
 function config(env = process.env) {
-  const url = new URL(env.RENDER_EXTERNAL_URL || 'https://invalid.invalid');
-  if (url.protocol !== 'https:' || !url.hostname.endsWith('.onrender.com') ||
-      url.username || url.password || url.port || url.pathname !== '/' || url.search || url.hash) {
-    throw Error('RENDER_EXTERNAL_URL harus berupa URL HTTPS onrender.com yang valid.');
+  const railwayDomain = env.RAILWAY_PUBLIC_DOMAIN;
+  const raw = railwayDomain
+    ? 'https://' + railwayDomain
+    : env.RENDER_EXTERNAL_URL;
+  if (!raw) throw Error('Domain publik hosting belum tersedia.');
+  const url = new URL(raw);
+  const allowedSuffix = railwayDomain ? '.up.railway.app' : '.onrender.com';
+  if (url.protocol !== 'https:' || !url.hostname.endsWith(allowedSuffix) ||
+      url.username || url.password || url.port || url.pathname !== '/' || url.search || url.hash ||
+      (railwayDomain && url.hostname !== railwayDomain)) {
+    throw Error('Domain HTTPS hosting tidak valid.');
   }
-  if (!env.RENDER_EXTERNAL_URL) throw Error('RENDER_EXTERNAL_URL belum tersedia.');
   const password = env.PC_DEMO_ACCESS || '';
   if (!/^[A-Za-z0-9_-]{24,128}$/.test(password)) {
     throw Error('PC_DEMO_ACCESS wajib berupa kode acak 24–128 karakter (huruf, angka, - atau _).');

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji kamera | PresensiCerdas</title>
+  <link rel="stylesheet" href="/css/cloud-demo.css">
+  <script src="/assets/faceapi/face-api.js" defer></script>
+  <script src="/js/cloud-face.js" defer></script>
+</head>
+<body class="pc-cloud-face">
+  <main>
+    <a href="/dashboard.html">← Kembali ke dashboard</a>
+    <h1>Uji pengenalan wajah</h1>
+    <p>Demo v2.0. Kamera dan dua sampel wajah diproses dalam memori browser saja. Tidak ada gambar atau descriptor yang dikirim ke server atau disimpan permanen. Hanya gunakan wajah sendiri dengan persetujuan.</p>
+    <p>Perbandingan ini bukan bukti identitas, liveness, atau kehadiran.</p>
+    <video id="pcVideo" autoplay muted playsinline></video>
+    <div class="pc-cloud-actions">
+      <button id="pcStart" type="button" disabled>Aktifkan kamera</button>
+      <button id="pcSample" type="button" disabled>Ambil sampel A</button>
+      <button id="pcCompare" type="button" disabled>Bandingkan sampel B</button>
+      <button id="pcStop" type="button">Stop dan hapus sampel</button>
+    </div>
+    <p id="pcFaceStatus" role="status">Memeriksa sesi...</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+'use strict';
+const express=require('express');
+const store=require('../services/attendance-store');
+module.exports=function createAttendance({getToken,sessions,readUsers,cleanupSessions,verifyPassword}){
+ const router=express.Router(),attempts=new Map();
+ router.use((req,res,next)=>{res.set('Cache-Control','no-store');try{cleanupSessions();const session=sessions.get(getToken(req));const user=session&&session.expiresAt>Date.now()&&readUsers().find(u=>u.id===session.userId);if(!user)return res.status(401).json({message:'Silakan login kembali.'});if(req.method!=='GET'&&(req.get('origin')!==process.env.PC_ORIGIN||!req.is('application/json')))return res.status(403).json({message:'Origin atau format tidak diizinkan.'});req.attUser=user;next();}catch(e){next(e);}});
+ router.get('/mine',(req,res)=>res.json(store.mine(req.attUser.id)));
+ router.get('/monitor',(req,res)=>{if(req.attUser.role!=='admin')return res.status(403).json({message:'Akses administrator diperlukan.'});const date=req.query.date===undefined?store.dateOf(new Date()):req.query.date;const raw=req.query.page===undefined?'1':req.query.page;if(!store.validDate(date)||typeof raw!=='string'||!/^\d{1,7}$/.test(raw)||+raw<1||+raw>1000000)return res.status(400).json({message:'Tanggal atau halaman tidak valid.'});res.json(store.monitor(date,+raw));});
+ function submit(action){return (req,res)=>{const p=req.body?.password;if(typeof p!=='string'||p.length<12||p.length>128||Object.keys(req.body).length!==1)return res.status(400).json({message:'Masukkan password akun saja.'});const now=Date.now();for(const [k,v] of attempts)if(v.until<=now)attempts.delete(k);const key=req.attUser.id,r=attempts.get(key)||{n:0,until:now+15*60*1000};if(r.n>=10){res.set('Retry-After',String(Math.ceil((r.until-now)/1000)));return res.status(429).json({message:'Batas 10 tindakan per 15 menit. Coba lagi nanti.'});}r.n++;attempts.set(key,r);if(!verifyPassword(p,req.attUser))return res.status(422).json({message:'Password akun salah.'});const result=store.record(key,action);if(result.conflict)return res.status(409).json({message:result.conflict});return res.status(action==='check-in'?201:200).json({message:action==='check-in'?'Check-in berhasil dicatat.':'Check-out berhasil dicatat.',...result});};}
+ router.post('/check-in',submit('check-in'));router.post('/check-out',submit('check-out'));
+ router.use((err,req,res,next)=>{console.error('Attendance module:',err.message);if(res.headersSent)return next(err);res.status(500).json({message:'Modul absensi gagal. Periksa terminal server.'});});return router;
+};

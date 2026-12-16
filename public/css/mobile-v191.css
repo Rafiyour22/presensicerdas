@@ -1,0 +1,31 @@
+/* Layered after original CSS: mobile enhancements without replacing page layouts. */
+:root { --pc-safe-bottom: env(safe-area-inset-bottom, 0px); }
+.pc-install-note { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px calc(12px + var(--pc-safe-bottom)); background: #0b1120; color: #dbeafe; font: 13px/1.5 system-ui, sans-serif; }
+.pc-install-button { border: 1px solid #818cf8; border-radius: 10px; background: #312e81; color: white; min-height: 44px; padding: 9px 14px; font: inherit; cursor: pointer; }
+.pc-mobile-help { color: #475569; font-size: 13px; line-height: 1.6; margin: 12px 0; }
+.camera { aspect-ratio: var(--pc-camera-ratio, 4 / 3); }
+.camera video, .camera canvas { object-fit: contain; }
+@media screen and (max-width: 760px) {
+  .workspace { min-height: 100dvh; }
+  .sidebar { padding-bottom: calc(20px + var(--pc-safe-bottom)); max-height: 100dvh; }
+  .content, main { min-width: 0; }
+  .topbar { gap: 8px; }
+  .hero, .panel, .stat { min-width: 0; }
+  .hero h1, .hero h2, .panel h2, .stat strong, .panel p { overflow-wrap: anywhere; }
+  .nav-link, .menu-button, .mobile, .icon-button, .pc-install-button { min-height: 44px; }
+  input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: 16px; max-width: 100%; }
+  .pc-att-controls, .pc-knn-controls, .pc-rp-tools, .pc-report-form, .buttons { flex-wrap: wrap; gap: 8px; }
+  .pc-att-controls button, .pc-knn-controls button, .pc-rp-tools button, .buttons button { min-height: 44px; white-space: normal; }
+  .pc-att-scroll, .pc-rp-table, .pc-knn-scroll, .tablewrap { overflow-x: auto; max-width: 100%; }
+  .camera { max-height: 62dvh; }
+  .camera + .pc-mobile-help { overflow-wrap: anywhere; }
+  .pc-rp-cards, .pc-knn-cards, .pc-att-counters, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer { padding-bottom: max(12px, var(--pc-safe-bottom)); flex-wrap: wrap; }
+}
+@media screen and (max-width: 380px) {
+  .pc-rp-cards, .pc-knn-cards, .pc-att-counters { grid-template-columns: minmax(0, 1fr); }
+  .topbar .account small, .header-account small { display: none; }
+  .hero, .panel { padding: 14px; }
+  .brand { white-space: normal; }
+}
+@media print { .pc-install-note, .pc-mobile-help { display: none !important; } }

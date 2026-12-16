@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="PresensiCerdas Intelligent Attendance System">
+
+    <title>PresensiCerdas | Login</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/final-v19.css"><script src="/js/final-v19.js" defer></script><link rel="stylesheet" href="/css/mobile-v191.css">
+<link rel="stylesheet" href="/css/cloud-demo.css">
+<script src="/js/cloud-notice.js" defer></script>
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <!-- LEFT PANEL -->
+
+        <section class="brand-panel">
+
+            <div class="brand">
+
+                <div class="logo">
+
+                    <svg width="28" height="28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect x="3" y="4"
+                            width="18" height="17" rx="4"/>
+
+                        <path d="M7 2v5 M17 2v5"/>
+                        <path d="m7 13 3 3 7-7"/>
+
+                    </svg>
+
+                </div>
+
+                <h2>Presensi<span>Cerdas</span></h2>
+
+            </div>
+
+            <div class="brand-content">
+
+                <div class="ai-visual"
+                    aria-hidden="true">
+
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="scan-frame">
+
+                        <svg viewBox="0 0 200 200"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5">
+
+                            <path d="M65 65 Q100 25 135 65
+                                     L130 125 100 155 70 125 Z"/>
+
+                            <path d="M65 65 L100 90 135 65
+                                     M70 125 L100 90 130 125
+                                     M100 90 L94 115 H106
+                                     M85 132 H115"/>
+
+                            <path d="M78 80 H91
+                                     M109 80 H122"/>
+
+                            <circle cx="65" cy="65" r="3"/>
+                            <circle cx="135" cy="65" r="3"/>
+                            <circle cx="100" cy="90" r="3"/>
+                            <circle cx="70" cy="125" r="3"/>
+                            <circle cx="130" cy="125" r="3"/>
+                            <circle cx="100" cy="155" r="3"/>
+
+                        </svg>
+
+                        <div class="scan-line"></div>
+
+                    </div>
+
+                </div>
+
+                <p class="eyebrow light">
+                    INTELLIGENT ATTENDANCE SYSTEM
+                </p>
+
+                <h1>
+                    Kehadiran lebih
+                    <span>cerdas dan terhubung.</span>
+                </h1>
+
+                <p class="brand-description">
+                    Platform presensi digital modern
+                    yang dirancang untuk memudahkan
+                    pengelolaan kehadiran.
+                </p>
+
+                <div class="feature-tags">
+
+                    <span>Smart Attendance</span>
+                    <span>AI Development</span>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+
+                <span class="online-dot"></span>
+
+                PresensiCerdas Development v2.0 Demo
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+
+        <section class="form-panel">
+
+            <div class="form-container">
+
+                <section id="authView">
+
+                    <p class="eyebrow">
+                        INTELLIGENT WORKSPACE
+                    </p>
+
+                    <h2 id="formTitle">
+                        Selamat datang!
+                    </h2>
+
+                    <p class="subtitle" id="formSubtitle">
+                        Masuk untuk mengakses akun Anda.
+                    </p>
+
+                    <div class="auth-tabs">
+
+                        <button type="button"
+                            id="loginTab"
+                            class="tab active"
+                            aria-pressed="true">
+
+                            Masuk
+
+                        </button>
+
+                        <button type="button"
+                            id="registerTab"
+                            class="tab"
+                            aria-pressed="false">
+
+                            Daftar akun
+
+                        </button>
+
+                    </div>
+
+                    <form id="authForm" method="post">
+
+                        <div class="form-group"
+                            id="nameGroup" hidden>
+
+                            <label for="name">
+                                Nama lengkap
+                            </label>
+
+                            <input type="text"
+                                id="name"
+                                placeholder="Masukkan nama lengkap"
+                                autocomplete="name"
+                                maxlength="100"
+                                disabled>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Alamat email
+                            </label>
+
+                            <input type="email"
+                                id="email"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                                maxlength="254"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="password">
+                                Password
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                <input type="password"
+                                    id="password"
+                                    placeholder="Masukkan password"
+                                    autocomplete="current-password"
+                                    maxlength="128"
+                                    required>
+
+                                <button type="button"
+                                    id="togglePassword"
+                                    class="password-toggle">
+
+                                    Lihat
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group"
+                            id="confirmGroup" hidden>
+
+                            <label for="confirmPassword">
+                                Konfirmasi password
+                            </label>
+
+                            <input type="password"
+                                id="confirmPassword"
+                                placeholder="Ulangi password"
+                                autocomplete="new-password"
+                                maxlength="128"
+                                disabled>
+
+                            <small>
+                                Gunakan minimal 12 karakter.
+                            </small>
+
+                        </div>
+
+                        <div class="message"
+                            id="message"
+                            aria-live="polite"
+                            hidden>
+                        </div>
+
+                        <button type="submit"
+                            id="submitButton"
+                            class="primary-button">
+
+                            Masuk ke akun
+
+                        </button>
+
+                    </form>
+
+                    <p class="switch-text">
+
+                        <span id="switchLabel">
+                            Belum punya akun?
+                        </span>
+
+                        <button type="button"
+                            id="switchMode">
+
+                            Daftar sekarang
+
+                        </button>
+
+                    </p>
+
+                </section>
+
+                <!-- AUTHENTICATED USER -->
+
+                <section id="accountView" hidden>
+
+                    <div class="success-icon">
+                        ✓
+                    </div>
+
+                    <p class="eyebrow">
+                        AUTHENTICATION SUCCESS
+                    </p>
+
+                    <h2>Login berhasil!</h2>
+
+                    <p class="subtitle">
+                        Selamat datang,
+                        <strong id="accountName"></strong>.
+                    </p>
+
+                    <div class="account-details">
+
+                        <p>Email</p>
+
+                        <strong id="accountEmail"></strong>
+
+                        <p>Hak akses</p>
+
+                        <strong id="accountRole"></strong>
+
+                    </div>
+
+                    <div class="message success">
+                        Akun dan sesi berhasil diverifikasi.
+                    </div>
+
+                    <p id="accountMessage"
+                        aria-live="polite">
+                    </p>
+
+                    <button type="button"
+                        id="logoutButton"
+                        class="primary-button">
+
+                        Keluar dari akun
+
+                    </button>
+
+                </section>
+
+                <footer class="form-footer">
+
+                    PresensiCerdas &copy; 2026
+
+                    <br>
+
+                    Intelligent. Secure. Connected.
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/js/script.js"></script>
+
+</body>
+
+</html>

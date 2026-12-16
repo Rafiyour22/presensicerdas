@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Dashboard | PresensiCerdas</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/css/dashboard.css">
+
+  <!-- JavaScript -->
+  <script src="/js/dashboard.js" defer></script>
+<link rel="stylesheet" href="/css/mobile-v191.css">
+<link rel="stylesheet" href="/css/cloud-demo.css">
+<script src="/js/cloud-notice.js" defer></script>
+</head>
+
+<body>
+
+  <!-- =========================================
+       01. SVG ICONS
+  ========================================== -->
+
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="symbols"
+    aria-hidden="true"
+  >
+
+    <!-- Logo -->
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <rect
+        x="3"
+        y="4"
+        width="18"
+        height="17"
+        rx="4"
+      />
+      <path d="M7 2v5m10-5v5M7 13l3 3 7-7"/>
+    </symbol>
+
+    <!-- Dashboard -->
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"/>
+      <rect x="14" y="3" width="7" height="7" rx="2"/>
+      <rect x="3" y="14" width="7" height="7" rx="2"/>
+      <rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+
+    <!-- Jam -->
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+
+    <!-- Riwayat -->
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 1 3 7M3 12V5m0 7h7m2-5v5l4 2"/>
+    </symbol>
+
+    <!-- Pengguna -->
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    </symbol>
+
+    <!-- Check-out -->
+    <symbol id="i-out" viewBox="0 0 24 24">
+      <path
+        d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5m4-5 4-4-4-4m-7 4h14"
+      />
+    </symbol>
+
+    <!-- Check-in -->
+    <symbol id="i-in" viewBox="0 0 24 24">
+      <path
+        d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5m-5-5 4-4-4-4m-6 4h10"
+      />
+    </symbol>
+
+    <!-- Grafik -->
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M3 3v18h18M7 16v-4m5 4V7m5 9V4"/>
+    </symbol>
+
+    <!-- Menu -->
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+
+    <!-- Face Recognition -->
+    <symbol id="i-scan" viewBox="0 0 24 24">
+      <path
+        d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0
+        8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M8 9h.01M16 9h.01m-4 1v3h-1m-3 3q4 3 8 0"
+      />
+    </symbol>
+
+    <!-- Informasi -->
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5m0-8h.01"/>
+    </symbol>
+
+  </svg>
+
+
+  <!-- =========================================
+       02. PEMERIKSAAN SESI AKUN
+  ========================================== -->
+
+  <section
+    id="sessionGate"
+    class="session-gate"
+    aria-live="polite"
+  >
+
+    <div class="gate-card">
+
+      <div class="brand-mark">
+        <svg>
+          <use href="#i-logo"/>
+        </svg>
+      </div>
+
+      <h1>PresensiCerdas</h1>
+
+      <p id="gateMessage">
+        Memeriksa sesi akun...
+      </p>
+
+      <button
+        id="retryButton"
+        class="primary"
+        hidden
+      >
+        Coba lagi
+      </button>
+
+      <a
+        href="/"
+        id="backLogin"
+        hidden
+      >
+        Kembali ke login
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       03. WORKSPACE UTAMA
+  ========================================== -->
+
+  <div
+    id="workspace"
+    class="workspace"
+    hidden
+  >
+
+    <!-- =======================================
+         04. SIDEBAR NAVIGASI
+    ======================================== -->
+
+    <aside class="sidebar">
+
+      <!-- Identitas aplikasi -->
+      <a
+        class="brand"
+        href="/dashboard.html"
+      >
+
+        <span class="brand-mark">
+          <svg>
+            <use href="#i-logo"/>
+          </svg>
+        </span>
+
+        <span>
+          Presensi<strong>Cerdas</strong>
+          <small>INTELLIGENT ATTENDANCE</small>
+        </span>
+
+      </a>
+
+      <div class="nav-caption">
+        WORKSPACE
+      </div>
+
+
+      <!-- Menu navigasi -->
+      <nav
+        id="navigation"
+        aria-label="Navigasi utama"
+      >
+
+        <!-- Dashboard -->
+        <button
+          class="nav-link active"
+          data-page="dashboard"
+          aria-current="page"
+        >
+          <svg>
+            <use href="#i-home"/>
+          </svg>
+
+          Dashboard
+        </button>
+
+
+        <!-- Absensi -->
+        <button
+          class="nav-link"
+          data-page="attendance"
+        >
+          <svg>
+            <use href="#i-clock"/>
+          </svg>
+
+          Absensi
+        </button>
+
+
+        <!-- Riwayat absensi -->
+        <button
+          class="nav-link"
+          data-page="history"
+        >
+          <svg>
+            <use href="#i-history"/>
+          </svg>
+
+          Riwayat absensi
+        </button>
+
+
+        <!-- Profil pengguna -->
+        <button
+          class="nav-link"
+          data-page="profile"
+        >
+          <svg>
+            <use href="#i-user"/>
+          </svg>
+
+          Profil saya
+        </button>
+
+
+        <!-- Verifikasi wajah -->
+        <a
+          class="nav-link"
+          href="/face.html"
+          style="text-decoration:none"
+        >
+          <svg>
+            <use href="#i-scan"/>
+          </svg>
+
+          Verifikasi wajah
+        </a>
+
+      </nav>
+
+
+      <!-- Bagian bawah sidebar -->
+      <div class="sidebar-bottom">
+
+        <div class="system-note">
+
+          <span class="status-dot"></span>
+
+          <div>
+            Workspace lokal
+            <small>Development v2.0 Demo</small>
+          </div>
+
+        </div>
+
+        <button
+          id="logoutButton"
+          class="nav-link logout"
+        >
+          <svg>
+            <use href="#i-out"/>
+          </svg>
+
+          Keluar dari akun
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Overlay navigasi mobile -->
+    <button
+      id="overlay"
+      class="overlay"
+      aria-label="Tutup navigasi"
+      hidden
+    ></button>
+
+
+    <!-- =======================================
+         05. AREA KONTEN UTAMA
+    ======================================== -->
+
+    <div class="main-area">
+
+
+      <!-- Header dashboard -->
+      <header class="topbar">
+
+        <!-- Tombol navigasi mobile -->
+        <button
+          id="menuButton"
+          class="icon-button menu-button"
+          aria-label="Buka navigasi"
+          aria-expanded="false"
+        >
+          <svg>
+            <use href="#i-menu"/>
+          </svg>
+        </button>
+
+
+        <!-- Judul halaman -->
+        <div>
+
+          <span class="breadcrumb">
+            Workspace / Pengguna
+          </span>
+
+          <h1 id="pageTitle">
+            Dashboard
+          </h1>
+
+        </div>
+
+
+        <!-- Informasi akun -->
+        <div class="header-account">
+
+          <span
+            id="avatar"
+            class="avatar"
+          >
+            P
+          </span>
+
+          <div>
+
+            <strong id="headerName">
+              Pengguna
+            </strong>
+
+            <small id="headerRole">
+              Member
+            </small>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- =====================================
+           06. KONTEN HALAMAN
+      ====================================== -->
+
+      <main class="content">
+
+        <!-- Notifikasi sistem -->
+        <p
+          id="notice"
+          class="notice"
+          role="status"
+          hidden
+        ></p>
+
+
+        <!-- ===================================
+             07. HALAMAN DASHBOARD
+        ==================================== -->
+
+        <section
+          id="page-dashboard"
+          class="page"
+        >
+
+          <!-- Welcome banner -->
+          <div class="hero">
+
+            <div class="hero-copy">
+
+              <span class="eyebrow">
+                PERSONAL WORKSPACE
+              </span>
+
+              <h2>
+                Halo, <span id="greetingName">Pengguna</span>!
+              </h2>
+
+              <p>
+                Kelola kehadiran dan mulai aktivitas hari ini.
+              </p>
+
+              <span class="hero-tag">
+                <span class="status-dot"></span>
+                Sesi terverifikasi
+              </span>
+
+            </div>
+
+
+            <!-- Jam real-time -->
+            <div class="hero-clock">
+
+              <span>
+                WAKTU INDONESIA BARAT
+              </span>
+
+              <strong id="clock">
+                --:--:--
+              </strong>
+
+              <small id="date">
+                Memuat tanggal...
+              </small>
+
+            </div>
+
+          </div>
+
+
+          <!-- Ringkasan kehadiran -->
+          <div class="section-heading">
+
+            <h2>Ringkasan kehadiran</h2>
+
+            <span>Hari ini</span>
+
+          </div>
+
+
+          <!-- Kartu statistik -->
+          <div class="stats">
+
+            <!-- Status kehadiran -->
+            <article class="stat">
+
+              <span class="stat-icon violet">
+                <svg>
+                  <use href="#i-logo"/>
+                </svg>
+              </span>
+
+              <span>Status hari ini</span>
+
+              <strong class="stat-text">
+                Belum tersedia
+              </strong>
+
+              <small>
+                Menunggu modul absensi
+              </small>
+
+            </article>
+
+
+            <!-- Jam masuk -->
+            <article class="stat">
+
+              <span class="stat-icon teal">
+                <svg>
+                  <use href="#i-in"/>
+                </svg>
+              </span>
+
+              <span>Jam masuk</span>
+
+              <strong>--:--</strong>
+
+              <small>Belum terhubung</small>
+
+            </article>
+
+
+            <!-- Jam pulang -->
+            <article class="stat">
+
+              <span class="stat-icon blue">
+                <svg>
+                  <use href="#i-out"/>
+                </svg>
+              </span>
+
+              <span>Jam pulang</span>
+
+              <strong>--:--</strong>
+
+              <small>Belum terhubung</small>
+
+            </article>
+
+
+            <!-- Kehadiran bulanan -->
+            <article class="stat">
+
+              <span class="stat-icon violet">
+                <svg>
+                  <use href="#i-chart"/>
+                </svg>
+              </span>
+
+              <span>Kehadiran bulan ini</span>
+
+              <strong>—</strong>
+
+              <small>Data belum tersedia</small>
+
+            </article>
+
+          </div>
+
+
+          <!-- Panel absensi dan AI -->
+          <div class="two-column">
+
+            <!-- Panel absensi -->
+            <article class="panel">
+
+              <div class="panel-title">
+
+                <div>
+
+                  <h2>Absensi hari ini</h2>
+
+                  <p>
+                    Catat waktu masuk dan pulang.
+                  </p>
+
+                </div>
+
+                <span class="chip">
+                  Dalam pengembangan
+                </span>
+
+              </div>
+
+
+              <!-- Tombol absensi -->
+              <div class="attendance-actions">
+
+                <button
+                  class="action checkin"
+                  disabled
+                >
+
+                  <svg>
+                    <use href="#i-in"/>
+                  </svg>
+
+                  <span>
+                    Check-in
+                    <small>Absen masuk</small>
+                  </span>
+
+                </button>
+
+
+                <button
+                  class="action checkout"
+                  disabled
+                >
+
+                  <svg>
+                    <use href="#i-out"/>
+                  </svg>
+
+                  <span>
+                    Check-out
+                    <small>Absen pulang</small>
+                  </span>
+
+                </button>
+
+              </div>
+
+
+              <!-- Informasi absensi -->
+              <div class="info">
+
+                <svg>
+                  <use href="#i-info"/>
+                </svg>
+
+                <span>
+                  Fitur pencatatan kehadiran belum diaktifkan.
+                  Jadwal contoh: 08.00–17.00 WIB.
+                </span>
+
+              </div>
+
+            </article>
+
+
+            <!-- Panel Artificial Intelligence -->
+            <article class="panel ai-panel">
+
+              <span class="stat-icon violet">
+                <svg>
+                  <use href="#i-scan"/>
+                </svg>
+              </span>
+
+              <h2>Presensi Intelligence</h2>
+
+              <p>
+                Verifikasi wajah dan analisis pola kehadiran
+                dengan KNN direncanakan pada tahap AI.
+              </p>
+
+              <span class="chip">
+                Belum aktif
+              </span>
+
+            </article>
+
+          </div>
+
+
+          <!-- Aktivitas kehadiran -->
+          <article class="panel activity">
+
+            <div class="panel-title">
+
+              <div>
+
+                <h2>Aktivitas kehadiran</h2>
+
+                <p>
+                  Riwayat terbaru akan ditampilkan di sini.
+                </p>
+
+              </div>
+
+              <button
+                class="text-button"
+                data-jump="history"
+              >
+                Lihat riwayat →
+              </button>
+
+            </div>
+
+            <div class="empty">
+
+              <svg>
+                <use href="#i-history"/>
+              </svg>
+
+              <strong>
+                Riwayat belum tersedia
+              </strong>
+
+              <span>
+                Modul penyimpanan absensi belum dihubungkan.
+              </span>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ===================================
+             08. HALAMAN ABSENSI
+        ==================================== -->
+
+        <section
+          id="page-attendance"
+          class="page"
+          hidden
+        >
+
+          <article class="panel subpage">
+
+            <span class="stat-icon teal">
+              <svg>
+                <use href="#i-clock"/>
+              </svg>
+            </span>
+
+            <h2>Absensi masuk dan pulang</h2>
+
+            <p>
+              Halaman ini akan digunakan untuk melakukan presensi.
+            </p>
+
+
+            <!-- Tombol check-in dan check-out -->
+            <div class="attendance-actions">
+
+              <button
+                class="action checkin"
+                disabled
+              >
+                <svg>
+                  <use href="#i-in"/>
+                </svg>
+
+                Check-in
+              </button>
+
+              <button
+                class="action checkout"
+                disabled
+              >
+                <svg>
+                  <use href="#i-out"/>
+                </svg>
+
+                Check-out
+              </button>
+
+            </div>
+
+
+            <!-- Informasi modul -->
+            <div class="info">
+
+              <svg>
+                <use href="#i-info"/>
+              </svg>
+
+              Modul absensi belum aktif.
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ===================================
+             09. HALAMAN RIWAYAT ABSENSI
+        ==================================== -->
+
+        <section
+          id="page-history"
+          class="page"
+          hidden
+        >
+
+          <article class="panel subpage">
+
+            <h2>Riwayat absensi</h2>
+
+            <p>Daftar kehadiran pribadi.</p>
+
+
+            <!-- Tabel riwayat -->
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Jam masuk</th>
+                    <th>Jam pulang</th>
+                    <th>Status</th>
+                  </tr>
+
+                </thead>
+
+                <tbody>
+
+                  <tr>
+
+                    <td
+                      colspan="4"
+                      class="table-empty"
+                    >
+                      Data kehadiran belum tersedia.
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- ===================================
+             10. HALAMAN PROFIL PENGGUNA
+        ==================================== -->
+
+        <section
+          id="page-profile"
+          class="page"
+          hidden
+        >
+
+          <article class="panel subpage">
+
+
+            <!-- Informasi profil -->
+            <div class="profile-heading">
+
+              <span
+                class="avatar large"
+                id="profileAvatar"
+              >
+                P
+              </span>
+
+              <div>
+
+                <h2 id="profileName">
+                  Pengguna
+                </h2>
+
+                <p>
+                  Informasi akun terverifikasi
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Data akun pengguna -->
+            <dl class="profile-data">
+
+              <div>
+                <dt>Nama lengkap</dt>
+                <dd id="fullName">—</dd>
+              </div>
+
+              <div>
+                <dt>Alamat email</dt>
+                <dd id="profileEmail">—</dd>
+              </div>
+
+              <div>
+                <dt>Hak akses</dt>
+                <dd id="profileRole">—</dd>
+              </div>
+
+              <div>
+                <dt>Status sesi</dt>
+                <dd>Terautentikasi</dd>
+              </div>
+
+            </dl>
+
+          </article>
+
+        </section>
+
+
+        <!-- ===================================
+             11. FOOTER
+        ==================================== -->
+
+        <footer>
+
+          PresensiCerdas © 2026
+
+          <span>
+            Intelligent. Secure. Connected.
+          </span>
+
+        </footer>
+
+      </main>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

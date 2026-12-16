@@ -1,0 +1,9 @@
+/* Additive responsive polish: never replace existing layouts. */
+:where(button,a,input,select,textarea):focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
+:where(.main,.main-area,.content,.panel,.hero-copy,.pc-report,.pc-knn,.layout>* , .two-column>*,.charts>*){min-width:0}
+:where(.pc-att-scroll,.pc-rp-table,.pc-knn-scroll,.tablewrap){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+:where(.panel p,.pc-att-message,.pc-knn-msg,#pcRpMsg){overflow-wrap:anywhere}
+.pc-v19-recovery{margin-top:14px;font-size:14px;line-height:1.6;color:#475569}.pc-v19-recovery a{display:inline-block;margin:5px;color:#4338ca;text-decoration:underline}
+@media(max-width:600px){.pc-report-form,.pc-rp-tools,.pc-knn-controls,.pc-att-controls,.buttons{flex-wrap:wrap;max-width:100%}.pc-rp-tools button,.pc-att-controls button,.pc-knn-controls button{max-width:100%;white-space:normal}.pc-report-form input,.pc-report-form select{max-width:100%;min-width:0}.pc-rp-cards,.pc-knn-cards,.pc-att-counters{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{overflow-wrap:anywhere}.camera{max-width:100%}.pc-knn-chart svg{max-width:100%;height:auto}}
+@media(max-width:360px){.pc-rp-cards,.pc-knn-cards,.pc-att-counters{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
